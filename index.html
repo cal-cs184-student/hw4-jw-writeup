@@ -28,19 +28,18 @@
 	<body>
 		<div class="container">
 		<h1>CS184/284A Fall 2026 Homework 4 Write-Up</h1>
-		<div style="text-align: center;">Names: </div>
+		<div style="text-align: center;">Names: Jason Wang</div>
 
 		<br>
 
-		Link to webpage: (TODO) <a href="https://cs184.eecs.berkeley.edu/fa26">cs184.eecs.berkeley.edu/fa26</a>
+		Link to webpage: <a href="https://cal-cs184-student.github.io/hw4-jw-writeup/">https://cal-cs184-student.github.io/hw4-jw-writeup/</a>
 
 		<br>
 
-		Link to GitHub repository: (TODO) <a href="https://cs184.eecs.berkeley.edu/fa26">cs184.eecs.berkeley.edu/fa26</a>
+		Link to GitHub repository: <a href="https://github.com/cal-cs184-student/hw4-jw.git">https://github.com/cal-cs184-student/hw4-jw.git</a>
 
 		<figure>
 			<img src="assets/clothsim.png" alt="Cloth draped over sphere" style="width:70%"/>
-			<figcaption>You can add images with captions!</figcaption>
 		</figure>
 
 		<!--
@@ -48,62 +47,353 @@
 		-->
 
 		<h2>Overview</h2>
-		Give a high-level overview of what you implemented in this homework. Think about what you've built as a whole. Share your thoughts on what interesting things you've learned from completing the homework.
-
+		This homework goes over object simulation, collision, and integrating previous shading concepts into these simulations. I actually quite liked the concept
+		of wireframes, how nice the point mass system works, and the way that structural and bending springs can look the exact same on a flat object. 
+		<br>
 		<h2>Part 1: Masses and springs</h2>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-		<p>Here is an example 2x2 gridlike structure using an HTML table. Each <b>tr</b> is a row and each <b>td</b> is a column in that row. You might find this useful for framing and showing your result images in an organized fashion.</p>
+		<p> An object in a simulation is made up of a wireframe. This wireframe consists of point masses, as well as springs connecting these masses. We divide
+			these springs into three categories: structure, shearing, and bending. Structure springs determines the stretch of the material in the 4 cardinal directions, 
+			shearing springs determine the stretch of the material diagonally, and bending springs determine how easily the material folds. 
+		</p>
+		<figure>
+			<img src="Screenshot (282).png" alt="Cloth draped over sphere" style="width:70%"/>
+			<figcaption>An overview of a cloth's wireframe</figcaption>
+		</figure>
+		<br>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/clothsim.png" width="400px"/>
-				  <figcaption>Caption goes here.</figcaption>
-				</td>
-				<td style="text-align: center;">
-				  <img src="assets/clothsim.png" width="400px"/>
-				  <figcaption>Caption goes here.</figcaption>
+				  <img src="Screenshot (283).png" width="400px"/>
+				  <figcaption>Wireframe with only Structural and Bending constraints</figcaption>
 				</td>
 			  </tr>
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/clothsim.png" width="400px"/>
-				  <figcaption>Caption goes here.</figcaption>
+				  <img src="Screenshot (284).png" width="400px"/>
+				  <figcaption>Wireframe with only Shearing constraints</figcaption>
 				</td>
+			  </tr>
+			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/clothsim.png" width="400px"/>
-				  <figcaption>Caption goes here.</figcaption>
+				  <img src="Screenshot (285).png" width="400px"/>
+				  <figcaption>Wireframe with all constraints</figcaption>
 				</td>
 			  </tr>
 			</table>
 		</div>
 
 		<h2>Part 2: Simulation via numerical integration</h2>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+				<p>The effect of spring stiffness is to determine how easily the cloth folds. Notice how high ks constants simulate a much less bendable cloth, 
+					while the low ks constants simulate a much more flexible cloth.
+				</p>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (287).png" width="400px"/>
+				  <figcaption>High Spring Stiffness (ks)</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="Screenshot (288).png" width="400px"/>
+				  <figcaption>Low Spring Stiffness (ks)</figcaption>
+				</td>
+			  </tr>
+			  
+			  
+			</table>
+		</div>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <p>The effect of density is almost inverted compared to spring stiffness. Notice how high density constants simulate a much heavier cloth, 
+					while the low density constants simulate a much lighter cloth.
+				</p>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (291).png" width="400px"/>
+				  <figcaption>High Density</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="Screenshot (314).png" width="400px"/>
+				  <figcaption>Low Density</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <p>The effect of damping is to determine how much energy of the simulation movements is lost per time step. Essentially, 
+				it determines how much an object would slow down due to things like friction. Low damping objects continue to move wildly and erraticly, 
+				while high damping objects are much more floaty and easier to slow down. 
+				</p>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (290).png" width="400px"/>
+				  <figcaption>High Damping</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="Screenshot (289).png" width="400px"/>
+				  <figcaption>Low Damping</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <p>A cloth being held up by its 4 corners
+				</p>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (286).png" width="400px"/>
+				</td>
+			  </tr>
+			</table>
+		</div>
 		<h2>Part 3: Handling collisions with other objects</h2>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-		<h2>Part 4: Handling self-collisions</h2>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-		<h2>Part 5: Shaders</h2>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-		<h2>(Optional) Part 6: Extra Credit - Additional cloth simulation features!</h2>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+		<p>In our simulations, how do we know if objects collide with each other? In this algorithm, a thin boundary is set around the object, that detects when 
+		another object crosses it. For a plane/flat object, it checks if a point on the object crosses that plane through signed distances and whether that
+		distance's sign changes. If a crossing occurs, it projects that point onto the plane along the plane's normal vector, and moves that point slightly back to the original
+		side with a parameter offset. This offset is required to account for the fact that a plane has no thickness. This allows an object to look like it is touching the plane
+		without encountering weird oscillation or poking errors. </p>
 		
-		<h2>Additional Notes (please remove)</h2>
-		<ul>
-			<li>You can also add code if you'd like as so: <code>code code code</code></li>
-			<li>If you'd like to add math equations, 
-				<ul>
-					<li>You can write inline equations like so: \( a^2 + b^2 = c^2 \)</li>
-					<li>You can write display equations like so: \[ a^2 + b^2 = c^2 \]</li>
-				</ul>
-			</li>
-		</ul>
+		<p>For spheres/curved objects, we do a similar process of detecting whether the object crosses the sphere's radial boundary. If it does, it finds the normal vector
+		for that point relative to the sphere's center to find the tangent point. Then we similarly add an offset back to the point's position to find the final point. 
+		</p>
+		<p>However, we also want to consider friction and momentum factors in our simulation. Instead of just snapping the object to its new point, the 
+		algorithm adds a correction to every point that scales inversely with the friction. </p>
+		<p>For our cloth object, we can use our point masses as the points to test, going through every one of them to see if they've violated an object's boundary.
+		</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <p>Below we show a cloth lying on a sphere, each with different spring stiffness constants
+				</p>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (292).png" width="400px"/>
+				  <figcaption>5000 ks</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (293).png" width="400px"/>
+				  <figcaption>500 ks</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (294).png" width="400px"/>
+				  <figcaption>50000 ks</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <p>A cloth lying peacefully on a plane
+				</p>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (295).png" width="400px"/>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<h2>Part 4: Handling self-collisions</h2>
+		<p>Why do we need a separate section for self collisions? Why can't we do the same as before? The answer lies in the context, 
+		our scenes only ever have one or two collision primitives, meaning that our point checks scales with O(N * M), M being a small constant that 
+		scales with our objects. However, if we want to check the points of our cloth against itself, now the time suddenly becomes O(N^2). That is really bad. 
+		Therefore, we need a different method. </p>
+		
+		<p>The new algorithm relies on a spatial mapping hash. First, it divides the cloth's space into boxes, the size of those boxes being determined by 
+		how much space the cloth takes up. Mathematically: the width of the box is 3 * spatial width of cloth * number of width points of cloth, 
+		the height of the box is 3 * spatial height of cloth * number of height points of cloth, and t is the max of width and height.</p>
+		
+		<p>It then makes hash keys out of the origin of each of these boxes, multiplying each coordinate by a large, unique prime number. 
+			The points in a box are determined by rounding down the points with modulo/remainders, equalizing them to the box's origin. Due 
+			to the zeroing nature of modulo/remainders, we have to shift negative coordinates down one box in order to prevent the topmost negative
+			box equaling the bottom most positive box. 
+		</p>
+		<p>Now we do our collision iteration. However, instead of checking every single point, it first finds which box our point belongs to 
+			by rerunning the hashing combo of rounding and prime numbers. It can then retrieve every other point within the local box space, and only check
+			those points. If the point check finds that the points are witin 2 * thickness of cloth, it computes a pushing vector pushing these points away. 
+			Multiple close points have their push vectors averaged, the result is divided by the simulation steps in order to smooth out jitter, and then 
+			added to the final position. 
+		</p>
+		<p>
+			This algorithm operates on every point of the cloth. However, since we now check points only within a small spatial box instead of checking
+			against every other point of the cloth, our new runtime is essentially O(N). Much better!
+		</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <p>The cloth falling onto itself, showing the self collision
+				</p>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (296).png" width="400px"/>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (297).png" width="400px"/>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (298).png" width="400px"/>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <p>The effect of density and ks on self collision
+				</p>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (299).png" width="400px"/>
+				  <figcaption>High density</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="Screenshot (300).png" width="400px"/>
+				  <figcaption>Low density</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (302).png" width="400px"/>
+				  <figcaption>High ks</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="Screenshot (301).png" width="400px"/>
+				  <figcaption>Low ks</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<h2>Part 5: Shaders</h2>
+		<p>A shader is a small program that runs on a GPU, taking advantage of the parallel ability of GPUs to compute lighting much quicker than 
+		fixed function graphic steps that run on single cycle CPUs. In my case, the shaders run using GLSL.</p> 
+		<p>
+			In the rendering sequence, vertexes are made first, then triangles are rasterized and made into fragments, then finally the 
+			fragments are given shading. 
+			<br>
+			Vertex shaders (.vert) makes the actual structure of the shape. It basically takes the vertex input data (position, normal, tangent, etc...)
+			and applies distortions or translations. It then passes this new data to the rasterizer. 
+			<br>
+			The rasterizer takes the triangles from the new vertex data and turns them into image fragments for the screen. Each value from the vertex is 
+			interpolated across the triangle for each fragment, as well as renormalizing the normals and tangents for these fragments. 
+			<br>
+			Finally, the fragment shader (.frag) computes surface appearance. It runs for each fragment, outputting a final color as well as applying shading
+			depending on what shading model is being used (Phong, ambient, diffuse, etc...)
+		</p>
+		<p>
+			Lighting angles are determined with the vertex shader's position data combined with the fragment shader's per-fragment vectors, using these things 
+			to calculate shadings like diffuse falloff, specular highlights, or cubemap samples for mirror reflections. 
+			<br>
+			Material effects are made through texture maps, either by overlaying the texture colors and patterns, or by calculating height maps and using those to 
+			create real geometry on a surface. 
+		</p>
+		<p>
+			The Blinn-Phong shading model calculates shaders by finding the ambient, diffuse, and specular lighting. 
+			<br>Ambient lighting apprixmates light bouncing around
+			in the environment so that surfaces not facing the light source aren't completely black. This lighting is constant around the surface. 
+			<br>
+			Diffuse 
+			lighting models light scattering off a rough surface. Brightness is determined by the angle between the surface normal and the light vector, plus 
+			inverse squared energy falloff (basically how far away the light is) and the diffusion ability of the material.
+			<br>
+			Specular lighting models mirror like highlights when the surface normal aligns halfway between the light and the viewer (the bright spot of a surface).
+			Instead of reflecting the light across the surface normal, Blinn-Phong makes a unique halfway vector (v+1)/||v+1||. This vector is used to calculate
+			light brightness, along with a specular coefficient and a shininess exponent.   
+		</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <p>Blinn-Phong Shader Model
+				</p>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (304).png" width="400px"/>
+				  <figcaption>Full Model</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="Screenshot (305).png" width="400px"/>
+				  <figcaption>Ambient Only</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (306).png" width="400px"/>
+				  <figcaption>Diffusion Only</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="Screenshot (307).png" width="400px"/>
+				  <figcaption>Specular Only</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <p>A unique texture mapping
+				</p>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (303).png" width="400px"/>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<br>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+				<p>Bump mapping and Displacement mapping try to achieve similar things, fake shading lines. However, bump mapping just moves surface normals
+					slightly to get shading lines, whereas displacement mapping actually alters the positions of vertices to get shading lines. However, from 
+					this angle, it is hard to see a clear difference. 
+				</p>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (308).png" width="400px"/>
+				  <figcaption>Bump Mapping</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="Screenshot (309).png" width="400px"/>
+				  <figcaption>Displacement Mapping</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+				<p>Displacement mapping with coarser and finer sphere meshes. Note the wavier lines on the coarser sphere, how Displacement
+					mapping works less well there. 
+				</p>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (310).png" width="400px"/>
+				  <figcaption>Coarse</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="Screenshot (311).png" width="400px"/>
+				  <figcaption>Fine</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+				<p>Mirror shading
+				</p>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="Screenshot (312).png" width="400px"/>
+				</td>
+				<td style="text-align: center;">
+				  <img src="Screenshot (313).png" width="400px"/>
+				</td>
+			  </tr>
+			</table>
+		</div>
 		</div>
 	</body>
 </html>
+		
